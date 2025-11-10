@@ -6,7 +6,7 @@ from PyPDF2 import PdfWriter, PdfReader
 import io
 
 # Path to the input PDF file. Modify at as needed
-filePath = '/content/i5.pdf'
+filePath = 'demo4.pdf'
 
 # Convert PDF to images
 doc = convert_from_path(filePath)
@@ -16,7 +16,10 @@ path, fileName = os.path.split(filePath)
 fileBaseName, fileExtension = os.path.splitext(fileName)
 
 # Set Tesseract OCR command path
-pytesseract.pytesseract.tesseract_cmd = r'/usr/bin/tesseract'
+if os.name == "nt":
+    pytesseract.pytesseract.tesseract_cmd = r"C:\Program Files\Tesseract-OCR\tesseract.exe"
+else:
+    pytesseract.pytesseract.tesseract_cmd = r"/usr/bin/tesseract"
 
 # Initialize PDF writer
 pdf_writer = PdfWriter()
